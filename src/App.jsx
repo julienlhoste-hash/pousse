@@ -272,7 +272,7 @@ function Confetti() {
 }
 
 export default function Pousse() {
-  const [tab, setTab] = useState(0);
+const [profileOpen, setProfileOpen] = useState(false);  const [tab, setTab] = useState(0);
   const [scan, setScan] = useState("idle");
   const [revealed, setRevealed] = useState(0);
   const [activePin, setActivePin] = useState(null);
@@ -341,8 +341,21 @@ export default function Pousse() {
         <input ref={fileRef} type="file" accept="image/*" className="pp-hidden" onChange={handleFile} />
         <div className="pp-top">
           <div className="pp-brand"><div className="pp-mark"><Sprout size={19} /></div><div className="pp-name">Pous<b>se</b></div></div>
-          {scanned ? <div className="pp-streak"><Flame size={14} /> 3 sem.</div> : <div className="pp-loc"><MapPin size={13} /> Uzès, 30700</div>}
-        </div>
+          <div style={{ display:"flex", alignItems:"center", gap:8 }}>
+  {scanned && <div className="pp-streak"><Flame size={14} /> 3 sem.</div>}
+  <div style={{ position:"relative" }}>
+    <button onClick={() => setProfileOpen(o => !o)} style={{ width:34, height:34, borderRadius:"50%", border:"2px solid var(--green)", background:"#F1F8EE", cursor:"pointer", display:"grid", placeItems:"center", color:"var(--green)" }}>
+      <Users size={17} />
+    </button>
+    {profileOpen && (
+      <div style={{ position:"absolute", right:0, top:42, background:"#fff", border:"1px solid var(--line)", borderRadius:14, padding:"6px 0", minWidth:160, boxShadow:"0 8px 24px -8px rgba(30,58,43,.3)", zIndex:50 }}>
+        <div style={{ padding:"10px 14px", fontSize:13, fontWeight:700, color:"var(--muted)", borderBottom:"1px solid var(--line)" }}>Mon compte</div>
+        <button style={{ width:"100%", padding:"10px 14px", background:"none", border:"none", cursor:"pointer", textAlign:"left", fontSize:13, fontWeight:700, color:"var(--ink)" }}>Se connecter</button>
+        <button style={{ width:"100%", padding:"10px 14px", background:"none", border:"none", cursor:"pointer", textAlign:"left", fontSize:13, fontWeight:700, color:"var(--ink)" }}>Créer un compte</button>
+      </div>
+    )}
+  </div>
+</div>        </div>
         <div className="pp-scroll">
           {tab === 0 && !scanned && (
             <>
